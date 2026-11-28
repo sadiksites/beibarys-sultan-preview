@@ -1,56 +1,9 @@
 {
- "photos": [
-  {
-   "id": "p001",
-   "src": "WhatsApp Image 2026-11-27 at 21.36.09 (1).jpeg",
-   "w": 300,
-   "h": 400,
-   "sharp": 408
-  },
-  {
-   "id": "p002",
-   "src": "WhatsApp Image 2026-11-27 at 21.36.09 (2).jpeg",
-   "w": 300,
-   "h": 400,
-   "sharp": 355
-  },
-  {
-   "id": "p003",
-   "src": "WhatsApp Image 2026-11-27 at 21.36.09.jpeg",
-   "w": 300,
-   "h": 400,
-   "sharp": 399
-  },
-  {
-   "id": "p004",
-   "src": "WhatsApp Image 2026-11-27 at 21.36.10 (1).jpeg",
-   "w": 300,
-   "h": 400,
-   "sharp": 761
-  },
-  {
-   "id": "p005",
-   "src": "WhatsApp Image 2026-11-27 at 21.36.10 (2).jpeg",
-   "w": 300,
-   "h": 400,
-   "sharp": 776
-  },
-  {
-   "id": "p006",
-   "src": "WhatsApp Image 2026-11-27 at 21.36.10.jpeg",
-   "w": 300,
-   "h": 400,
-   "sharp": 407
-  }
- ],
- "featured": [
-  "p005",
-  "p004",
-  "p002",
-  "p006",
-  "p003",
-  "p001"
- ],
+ "photos": [],
+ "featured": [],
+ "awards": [],
+ "hero": null,
+ "director": null,
  "videos": [
   {
    "file": "video/v01.mp4",
