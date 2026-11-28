@@ -55,3 +55,4 @@ footer{text-align:center;padding:20px;font-size:14px;opacity:.7}
 .av{background-size:cover;background-position:center}
 .cnt a.btn{color:var(--ink)}
 #clubs-sec{scroll-margin-top:90px}
+.xmap img{width:100%;height:auto;display:block;min-height:0}
