@@ -56,3 +56,15 @@ footer{text-align:center;padding:20px;font-size:14px;opacity:.7}
 .cnt a.btn{color:var(--ink)}
 #clubs-sec{scroll-margin-top:90px}
 .xmap img{width:100%;height:auto;display:block;min-height:0}
+.dphoto{width:180px;height:230px;object-fit:cover;border-radius:28px;background:#e8e8ee;display:none}
+.mosaic a{position:relative}
+.mosaic a .cap{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(36,49,59,.72);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;text-align:center}
+.mosaic.awards a .cap{font-size:12px}
+#biolink{margin:8px 0 0;font-weight:800}
+#biolink a{text-decoration:none;background:#fff1c9;border-radius:999px;padding:6px 14px;display:inline-block}
+@media(max-width:1000px){
+.tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;min-width:62px;padding:5px 8px}
+.hphoto img{object-position:center 70%}
+}

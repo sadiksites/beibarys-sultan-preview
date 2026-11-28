@@ -47,6 +47,7 @@ prices:['Бағасы','Стоимость'],pricePh:['[айлық төлем м
 docs:['Құжаттар','Документы'],
 d1:['Серіктестіктің жарғысы','Устав товарищества'],d1s:['«Бейбарыс-Султан Астана» ЖШС · PDF · 8 бет','ТОО «Бейбарыс-Султан Астана» · PDF · 8 стр.'],
 d2:['Балабақшаның жарғысы','Устав детского сада'],d2s:['«Бейбарыс» балабақшасы ЖШС · PDF · 12 бет','ТОО «Бейбарыс» балабақшасы · PDF · 12 стр.'],
+dBio:['Өмірбаян','Автобиография'],dBios:['Қалабаева Айнұр Олжабайқызы · PDF · 1 бет','Калабаева Айнур Олжабайкызы · PDF · 1 стр.'],
 d3:['Балабақшаның өзін-өзі бағалауы','Самооценка детского сада'],d3s:['құжат келгеннен кейін қосылады','добавим, когда получим документ'],
 d4:['Басқа құжаттар','Другие документы'],d4s:['лицензия, мәзір — құжат келгеннен кейін','лицензия, меню — когда получим документы'],
 docsNote:['Құжаттардағы жеке деректер (ЖСН, куәлік нөмірі, тұрғылықты мекенжай) жасырылған.','Личные данные в документах (ИИН, номер удостоверения, домашний адрес) скрыты.'],
@@ -65,7 +66,7 @@ hoursDisp:['Дүйсенбі–жұма, 7:00–19:00','Понедельник�
 map:['2ГИС-те ашу','Открыть в 2ГИС'],
 foot:['© 2026 «Бейбарыс» балабақшасы · Сайт превьюі','© 2026 Детский сад «Бейбарыс» · Превью сайта'],
 album:['Фотоальбом','Фотоальбом'],back:['← Басты бет','← На главную'],
-nav:[['about','Біз туралы','О нас','🏡'],['director','Құрылтайшы','Учредитель','👩‍🏫'],['gallery','Фото','Фото','📸'],['awards','Жетістіктер','Награды','🏆'],['video','Бейне','Видео','🎬'],['groups','Топтар','Группы','🧸'],['clubs','Үйірмелер','Кружки','🎨'],['docs','Құжаттар','Документы','📁'],['contacts','Байланыс','Контакты','📞']]
+nav:[['about','Біз туралы','О нас','🏡'],['director','Құрылтайшы','Учредитель','👩‍🏫'],['gallery','Фото','Фото','📸'],['awards','Жетістіктер','Награды','🏆'],['groups','Топтар','Группы','🧸'],['clubs','Үйірмелер','Кружки','🎨'],['docs','Құжаттар','Документы','📁'],['contacts','Байланыс','Контакты','📞']]
 };
 const MAP='https://2gis.kz/astana/firm/70000001031175630';
 const TEL='+77473889007', WA='https://wa.me/77473889007';
@@ -87,30 +88,35 @@ function head(){
  $('foot').textContent=t('foot');
 }
 let PH={photos:[],featured:[],awards:[],videos:[],hero:null,director:null};
-function lightbox(list){let i=0;const lb=$('lb');if(!lb||!list||!list.length)return;const show=()=>{lb.querySelector('img').src='img/f/'+list[i].id+'.webp';lb.querySelector('.c').textContent=(i+1)+' / '+list.length};
- window.openLb=k=>{i=k;show();lb.classList.add('on')};const close=()=>lb.classList.remove('on');
- lb.querySelector('.x').onclick=close;lb.querySelector('.p').onclick=()=>{i=(i+list.length-1)%list.length;show()};lb.querySelector('.n').onclick=()=>{i=(i+1)%list.length;show()};
- lb.onclick=e=>{if(e.target===lb)close()};addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')lb.querySelector('.p').click();if(e.key==='ArrowRight')lb.querySelector('.n').click()})}
+let LB=[], LBi=0;
+function lbShow(){const lb=$('lb');if(!lb||!LB.length)return;const it=LB[LBi];lb.querySelector('img').src='img/f/'+it.id+'.jpg';lb.querySelector('.c').textContent=((it.cap&&it.cap[L])?it.cap[L]+' · ':'')+(LBi+1)+' / '+LB.length;lb.classList.add('on')}
+window.openLb=(k,list)=>{if(list)LB=list;LBi=k;lbShow()};
+(function(){const lb=$('lb');if(!lb)return;const close=()=>lb.classList.remove('on');
+ lb.querySelector('.x').onclick=close;lb.querySelector('.p').onclick=()=>{LBi=(LBi+LB.length-1)%LB.length;lbShow()};lb.querySelector('.n').onclick=()=>{LBi=(LBi+1)%LB.length;lbShow()};
+ lb.onclick=e=>{if(e.target===lb)close()};addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')lb.querySelector('.p').click();if(e.key==='ArrowRight')lb.querySelector('.n').click()});
+})();
 const ph=s=>`<span class="ph">${s}</span>`;
 function draw(){head();document.title=(P==='album'?t('album')+' · ':'')+t('h1');
- if(P==='album'){if($('al'))$('al').innerHTML=(PH.photos||[]).map((p,k)=>`<a href="img/f/${p.id}.webp" onclick="openLb(${k});return false"><img src="img/t/${p.id}.webp" width="${p.w}" height="${p.h}" loading="lazy" alt=""></a>`).join('');return}
+ if(P==='album'){if($('al'))$('al').innerHTML=(PH.photos||[]).map((p,k)=>`<a href="img/f/${p.id}.jpg" onclick="openLb(${k});return false"><img src="img/t/${p.id}.jpg" width="${p.w}" height="${p.h}" loading="lazy" alt=""></a>`).join('');return}
  $('feats').innerHTML=T.f.map(f=>`<li><span class="fi">${f[0]}</span><b>${f[1+2*L]}</b><span>${f[2+2*L]}</span></li>`).join('');
  $('tl').innerHTML=T.tl.map(x=>`<li><b>${x[0]}</b> — ${x[1+L]}</li>`).join('');
  const feat=(PH.featured||[]).map(id=>(PH.photos||[]).find(p=>p.id===id)).filter(Boolean);
  const gsec=$('gallery');
  if(gsec) gsec.style.display=feat.length?'':'none';
- if($('gal')) $('gal').innerHTML=feat.map((p,i)=>`<a href="img/f/${p.id}.webp" onclick="openLb(${i});return false"><img src="img/t/${p.id}.webp" loading="lazy" alt=""></a>`).join('');
- const aw=PH.awards||[];
+ const cap=p=>(p.cap?`<span class="cap">${p.cap[L]}</span>`:'');
+ window._gal=feat; if($('gal')) $('gal').innerHTML=feat.map((p,i)=>`<a href="img/f/${p.id}.jpg" onclick="openLb(${i},_gal);return false"><img src="img/t/${p.id}.jpg" width="${p.w}" height="${p.h}" loading="lazy" alt="${(p.cap&&p.cap[L])||''}">${cap(p)}</a>`).join('');
+ const aw=(PH.awards||[]).map(id=>(PH.photos||[]).find(p=>p.id===id)).filter(Boolean);
+ window._aw=aw;
  const asec=$('awards');
  if(asec) asec.style.display=aw.length?'':'none';
- if($('aw')) $('aw').innerHTML=aw.map(p=>`<a href="img/f/${p.id}.webp" target="_blank" rel="noopener"><img src="img/t/${p.id}.webp" loading="lazy" alt=""></a>`).join('');
- if($('vids')) $('vids').innerHTML=(PH.videos||[]).map(v=>`<div class="vid"><video controls preload="none" playsinline poster="${v.poster}" src="${v.file}"></video></div>`).join('')+((PH.videos||[]).length?`<p class="cap">${t('vcap')}</p>`:'');
+ if($('aw')) $('aw').innerHTML=aw.map((p,i)=>`<a href="img/f/${p.id}.jpg" onclick="openAw(${i});return false"><img src="img/t/${p.id}.jpg" loading="lazy" alt="${(p.cap&&p.cap[L])||''}">${cap(p)}</a>`).join('');
+ window.openAw=i=>openLb(i,aw);
  const glist=L?T.gpru:T.gph;
  $('grp').innerHTML=glist.map(g=>`<li><b>«${g[0]}»</b><span>${g[1]}</span></li>`).join('');
  $('sched').innerHTML=`<p>${t('schedP')}</p>`;
  if($('clublist')) $('clublist').innerHTML=T.clubs.map(c=>`<li><span class="fi">${c[0]}</span><b>${c[1]}</b><span>${c[2+L]}</span></li>`).join('');
  $('price').innerHTML=`<p>${ph(t('pricePh'))}</p><p>${ph(t('priceInc'))}</p>`;
- $('dcs').innerHTML=`<li><a href="docs/ustav-too.pdf" target="_blank" rel="noopener">📄 ${t('d1')}<small>${t('d1s')}</small></a></li><li><a href="docs/ustav-balabaksha.pdf" target="_blank" rel="noopener">📄 ${t('d2')}<small>${t('d2s')}</small></a></li><li>${ph('⏳ '+t('d3'))}<small>${t('d3s')}</small></li><li>${ph('⏳ '+t('d4'))}<small>${t('d4s')}</small></li>`;
+ $('dcs').innerHTML=`<li><a href="docs/ustav-too.pdf" target="_blank" rel="noopener">📄 ${t('d1')}<small>${t('d1s')}</small></a></li><li><a href="docs/ustav-balabaksha.pdf" target="_blank" rel="noopener">📄 ${t('d2')}<small>${t('d2s')}</small></a></li><li><a href="docs/omirbayan.pdf" target="_blank" rel="noopener">📄 ${t('dBio')}<small>${t('dBios')}</small></a></li><li>${ph('⏳ '+t('d3'))}<small>${t('d3s')}</small></li><li>${ph('⏳ '+t('d4'))}<small>${t('d4s')}</small></li>`;
  $('req').innerHTML='<dl>'+T.rq.map(r=>`<dt>${r[L]}</dt><dd>${r[2+L]}</dd>`).join('')+'</dl>';
  $('cnt').innerHTML='<dl>'+
   `<dt>${t('cPhone')}</dt><dd><a href="tel:${TEL}">${t('phoneDisp')}</a></dd>`+
@@ -120,20 +126,17 @@ function draw(){head();document.title=(P==='album'?t('album')+' · ':'')+t('h1')
   `<a class="btn b2" href="${MAP}" target="_blank" rel="noopener">📍 ${t('map')}</a>`;
  if($('xmap')) $('xmap').innerHTML=`<a href="${MAP}" target="_blank" rel="noopener"><img src="img/map.png" alt="2GIS" width="640" height="360"></a>`;
  $('dirname').textContent=t('dirName');
- const av=$('av');
- if(PH.director){
-  av.style.backgroundImage=`url(img/f/${PH.director}.webp)`;av.style.backgroundSize='cover';av.style.backgroundPosition='center';av.textContent='';
-  const note=document.querySelector('[data-t="photoNote"]');if(note)note.style.display='none';
- } else {av.style.backgroundImage='';av.textContent='А.Қ.';}
+ const av=$('av'), dp=$('dphoto'), note=document.querySelector('[data-t="photoNote"]'), bl=$('biolink');
+ if(PH.director && dp){dp.src='img/f/'+PH.director+'.jpg';dp.alt=t('dirName');dp.style.display='block';if(av)av.style.display='none';if(note)note.style.display='none';}
+ else {if(dp)dp.style.display='none';if(av){av.style.display='';av.textContent='А.Қ.';}if(note)note.style.display='';}
+ if(bl) bl.innerHTML=`<a href="docs/omirbayan.pdf" target="_blank" rel="noopener">📄 ${t('dBio')}</a>`;
  const hp=document.querySelector('.hphoto');
  if(hp){
-  if(PH.hero){hp.style.display='';hp.querySelector('img').src='img/'+PH.hero;}
+  if(PH.hero){hp.style.display='';const img=hp.querySelector('img'); if(img) img.src='img/'+PH.hero;}
   else {hp.style.display='none';}
  }
 }
 fetch('data/photos.json?v='+Date.now()).then(r=>r.json()).then(j=>{
  PH=Object.assign({photos:[],featured:[],awards:[],videos:[],hero:null,director:null},j);
- const all=[...(PH.featured||[]).map(id=>(PH.photos||[]).find(p=>p.id===id)).filter(Boolean)];
- lightbox(all.length?all:PH.photos);
  draw();
 }).catch(()=>draw());
