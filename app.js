@@ -64,12 +64,22 @@ phoneDisp:['+7 747 388 90 07','+7 747 388 90 07'],
 addrDisp:['Астана қаласы, Сарайшық ауданы, Байтұрсынұлы көшесі, 40','г. Астана, район Сарайшық, ул. Байтұрсынұлы, 40'],
 hoursDisp:['Дүйсенбі–жұма, 7:00–19:00','Понедельник–пятница, 7:00–19:00'],
 map:['2ГИС-те ашу','Открыть в 2ГИС'],
+reelsT:['Instagram','Instagram'],
+openIg:['Instagram-да ашу','Открыть в Instagram'],
+ig:['Instagram','Instagram'],
+
 foot:['© 2026 «Бейбарыс» балабақшасы · Сайт превьюі','© 2026 Детский сад «Бейбарыс» · Превью сайта'],
 album:['Фотоальбом','Фотоальбом'],back:['← Басты бет','← На главную'],
-nav:[['about','Біз туралы','О нас','🏡'],['director','Құрылтайшы','Учредитель','👩‍🏫'],['gallery','Фото','Фото','📸'],['awards','Жетістіктер','Награды','🏆'],['groups','Топтар','Группы','🧸'],['clubs','Үйірмелер','Кружки','🎨'],['docs','Құжаттар','Документы','📁'],['contacts','Байланыс','Контакты','📞']]
+nav:[['about','Біз туралы','О нас','🏡'],['director','Құрылтайшы','Учредитель','👩‍🏫'],['gallery','Фото','Фото','📸'],['reels','Бейне','Instagram','🎬'],['awards','Жетістіктер','Награды','🏆'],['groups','Топтар','Группы','🧸'],['clubs','Үйірмелер','Кружки','🎨'],['docs','Құжаттар','Документы','📁'],['contacts','Байланыс','Контакты','📞']]
 };
 const MAP='https://2gis.kz/astana/firm/70000001031175630';
 const TEL='+77473889007', WA='https://wa.me/77473889007';
+const IG='https://www.instagram.com/beiybaris.sultan.astana01/';
+const IG_REELS=[
+ {code:'DfaAmLgOtja', cap:['Алтын күз · би','Алтын күз · танцы']},
+ {code:'DfaAY_COLCB', cap:['Алтын күз','Алтын күз']},
+ {code:'DfaAewpOMs6', cap:['Алтын күз','Алтын күз']}
+];
 let L=+(localStorage.getItem('bsl')||0);const $=id=>document.getElementById(id);const t=k=>T[k][L];
 const P=document.body.dataset.page;
 function head(){
@@ -85,7 +95,7 @@ function head(){
  $('lang').onclick=e=>{const b=e.target.closest('button');if(b){L=+b.dataset.l;localStorage.setItem('bsl',L);document.documentElement.lang=L?'ru':'kk';draw()}};
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll('.logo span').forEach(e=>e.textContent=t('brand'));
- $('foot').textContent=t('foot');
+ $('foot').innerHTML=t('foot')+' · <a href="'+IG+'" target="_blank" rel="noopener">📷 @beiybaris.sultan.astana01</a>';
 }
 let PH={photos:[],featured:[],awards:[],videos:[],hero:null,director:null};
 let LB=[], LBi=0;
@@ -122,7 +132,8 @@ function draw(){head();document.title=(P==='album'?t('album')+' · ':'')+t('h1')
   `<dt>${t('cPhone')}</dt><dd><a href="tel:${TEL}">${t('phoneDisp')}</a></dd>`+
   `<dt>${t('cWa')}</dt><dd><a href="${WA}" target="_blank" rel="noopener">${t('phoneDisp')}</a></dd>`+
   `<dt>${t('cAddr')}</dt><dd>${t('addrDisp')}</dd>`+
-  `<dt>${t('cHours')}</dt><dd>${t('hoursDisp')}</dd></dl>`+
+  `<dt>${t('cHours')}</dt><dd>${t('hoursDisp')}</dd>`+
+  `<dt>${t('ig')}</dt><dd><a href="${IG}" target="_blank" rel="noopener">📷 @beiybaris.sultan.astana01</a></dd></dl>`+
   `<a class="btn b2" href="${MAP}" target="_blank" rel="noopener">📍 ${t('map')}</a>`;
  if($('xmap')) $('xmap').innerHTML=`<a href="${MAP}" target="_blank" rel="noopener"><img src="img/map.png" alt="2GIS" width="640" height="360"></a>`;
  $('dirname').textContent=t('dirName');
@@ -130,6 +141,8 @@ function draw(){head();document.title=(P==='album'?t('album')+' · ':'')+t('h1')
  if(PH.director && dp){dp.src='img/f/'+PH.director+'.jpg';dp.alt=t('dirName');dp.style.display='block';if(av)av.style.display='none';if(note)note.style.display='none';}
  else {if(dp)dp.style.display='none';if(av){av.style.display='';av.textContent='А.Қ.';}if(note)note.style.display='';}
  if(bl) bl.innerHTML=`<a href="docs/omirbayan.pdf" target="_blank" rel="noopener">📄 ${t('dBio')}</a>`;
+ if($('reelsbox')) renderReels();
+
  const hp=document.querySelector('.hphoto');
  if(hp){
   if(PH.hero){hp.style.display='';const img=hp.querySelector('img'); if(img) img.src='img/'+PH.hero;}
@@ -140,3 +153,44 @@ fetch('data/photos.json?v='+Date.now()).then(r=>r.json()).then(j=>{
  PH=Object.assign({photos:[],featured:[],awards:[],videos:[],hero:null,director:null},j);
  draw();
 }).catch(()=>draw());
+
+
+function renderReels(){
+ const box=$('reelsbox'); if(!box) return;
+ box.innerHTML=IG_REELS.map(r=>{
+  const src='https://www.instagram.com/reel/'+r.code+'/embed/';
+  const href='https://www.instagram.com/reel/'+r.code+'/';
+  return `<figure class="reel"><div class="reel-frame"><iframe title="Instagram" data-src="${src}" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div><a class="reel-open" href="${href}" target="_blank" rel="noopener">${t('openIg')}</a></figure>`;
+ }).join('');
+ const frames=[...box.querySelectorAll('iframe')];
+ const stopOthers=active=>{
+  frames.forEach(f=>{
+   if(f===active) return;
+   const url=f.dataset.src; if(!url || !f.getAttribute('src')) return;
+   f.src='about:blank';
+   requestAnimationFrame(()=>{f.src=url});
+  });
+ };
+ frames.forEach(f=>{
+  ['pointerdown','focus','click'].forEach(ev=>f.addEventListener(ev,()=>stopOthers(f)));
+ });
+ const onBlur=()=>{
+  const a=document.activeElement;
+  if(a && a.tagName==='IFRAME' && box.contains(a)) stopOthers(a);
+ };
+ window.removeEventListener('blur', window._reelBlur||(()=>{}));
+ window._reelBlur=onBlur;
+ window.addEventListener('blur', onBlur);
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(ents=>{
+   ents.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const f=e.target; if(!f.getAttribute('src')) f.src=f.dataset.src;
+    io.unobserve(f);
+   });
+  },{rootMargin:'280px'});
+  frames.forEach(f=>io.observe(f));
+ } else {
+  frames.forEach(f=>{if(!f.getAttribute('src')) f.src=f.dataset.src});
+ }
+}
