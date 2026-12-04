@@ -34,6 +34,7 @@ tl:[['1998–2015','Қызылорда облысының мектептерін
 photoNote:['Фото жіберілгеннен кейін қосылады','Фото будет добавлено после получения'],
 gal:['Фотогалерея','Фотогалерея'],allPhoto:['Барлық фото','Все фото'],
 awards:['Жетістіктер','Награды'],
+gramotyT:['Марапаттар','Награды'],
 video:['Бейне','Видео'],vcap:['Топтағы сабақтан көрініс','Фрагмент занятия в группе'],
 groups:['Топтар','Группы'],groupsNote:['Балабақшамыз екі топтан құралған: ересек пен ортаңғы топтар.','В детском саду две группы: старшая и средняя.'],
 gph:[['Ересек топ','ересек'],['Ортаңғы топ','ортаңғы']],
@@ -70,7 +71,7 @@ ig:['Instagram','Instagram'],
 
 foot:['© 2026 «Бейбарыс» балабақшасы · Сайт превьюі','© 2026 Детский сад «Бейбарыс» · Превью сайта'],
 album:['Фотоальбом','Фотоальбом'],back:['← Басты бет','← На главную'],
-nav:[['about','Біз туралы','О нас','🏡'],['director','Құрылтайшы','Учредитель','👩‍🏫'],['gallery','Фото','Фото','📸'],['reels','Бейне','Instagram','🎬'],['awards','Жетістіктер','Награды','🏆'],['groups','Топтар','Группы','🧸'],['clubs','Үйірмелер','Кружки','🎨'],['docs','Құжаттар','Документы','📁'],['contacts','Байланыс','Контакты','📞']]
+nav:[['about','Біз туралы','О нас','🏡'],['director','Құрылтайшы','Учредитель','👩‍🏫'],['gallery','Фото','Фото','📸'],['reels','Бейне','Instagram','🎬'],['awards','Жетістіктер','Награды','🏆'],['gramoty','Марапаттар','Награды','🏅'],['groups','Топтар','Группы','🧸'],['clubs','Үйірмелер','Кружки','🎨'],['docs','Құжаттар','Документы','📁'],['contacts','Байланыс','Контакты','📞']]
 };
 const MAP='https://2gis.kz/astana/firm/70000001031175630';
 const TEL='+77473889007', WA='https://wa.me/77473889007';
@@ -99,13 +100,31 @@ function head(){
 }
 let PH={photos:[],featured:[],awards:[],videos:[],hero:null,director:null};
 let LB=[], LBi=0;
-function lbShow(){const lb=$('lb');if(!lb||!LB.length)return;const it=LB[LBi];lb.querySelector('img').src='img/f/'+it.id+'.jpg';lb.querySelector('.c').textContent=((it.cap&&it.cap[L])?it.cap[L]+' · ':'')+(LBi+1)+' / '+LB.length;lb.classList.add('on')}
+function lbUrl(it){return it.full||('img/f/'+it.id+'.jpg')}
+function lbShow(){const lb=$('lb');if(!lb||!LB.length)return;const it=LB[LBi];lb.querySelector('img').src=lbUrl(it);lb.querySelector('.c').textContent=((it.cap&&it.cap[L])?it.cap[L]+' · ':'')+(LBi+1)+' / '+LB.length;lb.classList.add('on')}
 window.openLb=(k,list)=>{if(list)LB=list;LBi=k;lbShow()};
 (function(){const lb=$('lb');if(!lb)return;const close=()=>lb.classList.remove('on');
  lb.querySelector('.x').onclick=close;lb.querySelector('.p').onclick=()=>{LBi=(LBi+LB.length-1)%LB.length;lbShow()};lb.querySelector('.n').onclick=()=>{LBi=(LBi+1)%LB.length;lbShow()};
  lb.onclick=e=>{if(e.target===lb)close()};addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')lb.querySelector('.p').click();if(e.key==='ArrowRight')lb.querySelector('.n').click()});
 })();
 const ph=s=>`<span class="ph">${s}</span>`;
+
+const GRAMOTY=[
+ {id:'m1',full:'img/gramoty/m1.jpg',w:990,h:1400,cap:['«Аяз ата мен Ақшақар» жаңажылдық костюм және ойыншық байқауы · I дәреже','Конкурс «Аяз ата мен Ақшақар» (новогодний костюм и игрушка) · I степень']},
+ {id:'m2',full:'img/gramoty/m2.jpg',w:990,h:1400,cap:['«Тәуелсіздіктің 35 жылдығына 35 тілек» байқауы · I дәреже','Конкурс «35 пожеланий к 35-летию Независимости» · I степень']},
+ {id:'m3',full:'img/gramoty/m3.jpg',w:990,h:1400,cap:['Көркем еңбек олимпиадасы (ұлдар) · II дәреже','Олимпиада по художественному труду (мальчики) · II степень']},
+ {id:'m4',full:'img/gramoty/m4.jpg',w:990,h:1400,cap:['Көркем еңбек олимпиадасы (қыздар) · I дәреже','Олимпиада по художественному труду (девочки) · I степень']},
+ {id:'m5',full:'img/gramoty/m5.jpg',w:990,h:1400,cap:['«Тәуелсіз елімнің бүлдіршіні» мәнерлеп оқу және сурет байқауы · I дәреже','Конкурс «Тәуелсіз елімнің бүлдіршіні» (выразительное чтение и рисунок) · I степень']},
+ {id:'m6',full:'img/gramoty/m6.jpg',w:990,h:1400,cap:['«Тәуелсіз елімнің бүлдіршіні» мәнерлеп оқу және сурет байқауы · I дәреже','Конкурс «Тәуелсіз елімнің бүлдіршіні» (выразительное чтение и рисунок) · I степень']},
+ {id:'m7',full:'img/gramoty/m7.jpg',w:990,h:1400,cap:['Ата-анаға алғыс хат','Благодарственное письмо родителям']},
+ {id:'m8',full:'img/gramoty/m8.jpg',w:990,h:1400,cap:['Ата-анаға алғыс хат','Благодарственное письмо родителям']}
+];
+
+function renderGramoty(){
+ const box=$('gramotybox'); if(!box) return;
+ box.innerHTML=GRAMOTY.map((p,i)=>`<a href="${p.full}" onclick="openLb(${i},GRAMOTY);return false"><span class="gframe"><img src="${p.full}" width="${p.w}" height="${p.h}" loading="lazy" alt="${(p.cap&&p.cap[L])||''}"></span><span class="cap">${p.cap[L]}</span></a>`).join('');
+}
+
 function draw(){head();document.title=(P==='album'?t('album')+' · ':'')+t('h1');
  if(P==='album'){if($('al'))$('al').innerHTML=(PH.photos||[]).map((p,k)=>`<a href="img/f/${p.id}.jpg" onclick="openLb(${k});return false"><img src="img/t/${p.id}.jpg" width="${p.w}" height="${p.h}" loading="lazy" alt=""></a>`).join('');return}
  $('feats').innerHTML=T.f.map(f=>`<li><span class="fi">${f[0]}</span><b>${f[1+2*L]}</b><span>${f[2+2*L]}</span></li>`).join('');
@@ -142,6 +161,7 @@ function draw(){head();document.title=(P==='album'?t('album')+' · ':'')+t('h1')
  else {if(dp)dp.style.display='none';if(av){av.style.display='';av.textContent='А.Қ.';}if(note)note.style.display='';}
  if(bl) bl.innerHTML=`<a href="docs/omirbayan.pdf" target="_blank" rel="noopener">📄 ${t('dBio')}</a>`;
  if($('reelsbox')) renderReels();
+ if($('gramotybox')) renderGramoty();
 
  const hp=document.querySelector('.hphoto');
  if(hp){
